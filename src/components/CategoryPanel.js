@@ -76,7 +76,7 @@ export default function CategoryPanel({ category, onSubcategoryPress, onViewAllP
                 activeOpacity={0.7}
               >
                 <View style={[styles.subCardImageWrap, { backgroundColor: palette.bg }]}>
-                  <FallbackImage uri={getSubcategoryImage(sub.slug)} style={styles.subCardImage} />
+                  <FallbackImage uri={sub.display_image || getSubcategoryImage(sub.slug)} style={styles.subCardImage} />
                   <View style={[styles.arrowBadge, { backgroundColor: palette.accent }]}>
                     <ArrowUpRight size={12} color={COLORS.white} strokeWidth={2.5} />
                   </View>

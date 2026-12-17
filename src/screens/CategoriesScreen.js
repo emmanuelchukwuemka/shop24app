@@ -17,6 +17,7 @@ import { COLORS, SPACING, FONTS } from '../styles/theme';
 import { api } from '../services/api';
 import LoadingLogo from '../components/LoadingLogo';
 import CategoryPanel from '../components/CategoryPanel';
+import FallbackImage from '../components/FallbackImage';
 
 // One icon per top-level category, keyed by slug — same pattern as the
 // per-subcategory image lookup in CategoryPanel. Falls back to a generic
@@ -120,7 +121,11 @@ export default function CategoriesScreen({ navigation }) {
               >
                 {isActive && <View style={styles.activeIndicator} />}
                 <View style={[styles.iconBox, isActive && styles.iconBoxActive]}>
-                  <Icon size={18} color={isActive ? COLORS.primary : COLORS.textLight} />
+                  {cat.display_image ? (
+                    <FallbackImage uri={cat.display_image} style={styles.iconBoxImage} />
+                  ) : (
+                    <Icon size={18} color={isActive ? COLORS.primary : COLORS.textLight} />
+                  )}
                 </View>
                 <Text style={[styles.parentTabText, isActive && styles.activeParentTabText]}>
                   {cat.name}
@@ -215,6 +220,11 @@ const styles = StyleSheet.create({
   },
   iconBoxActive: {
     backgroundColor: COLORS.white,
+  },
+  iconBoxImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 10,
   },
   parentTabText: {
     flex: 1,
